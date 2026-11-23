@@ -2720,6 +2720,7 @@ Two other fixes are baked into that entry:
 | `$mod+c` | Google Chrome |
 | `$mod+p` | File manager (Thunar) |
 | `$mod+n` | noted quick-add bar (from the separate `noted` project); `$mod+n` again or `Escape` dismisses it |
+| `$mod+Shift+b` | Roblox card-pack bot (from the separate `roblox-pack-bot` project): start from the first pack; again = finish the current set and stop; a third time = stop at once |
 
 ### System / session
 

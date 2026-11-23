@@ -165,6 +165,10 @@ bindsym $mod+Shift+0 move container to workspace number $ws10
 bindsym $mod+Return exec footclient
 bindsym $mod+r      exec $HOME/.local/bin/spotlight
 bindsym $mod+p      exec Thunar
+# Roblox card-pack bot (separate roblox-pack-bot project): starts from the
+# first pack; press again to finish the current set and stop, a third time to
+# stop at once. --inhibited so it still fires while Roblox holds the keyboard.
+bindsym --inhibited $mod+Shift+b exec /mnt/shared/projects/roblox-pack-bot/toggle.sh
 
 # ── System ────────────────────────────────────────────────────────────────────
 
