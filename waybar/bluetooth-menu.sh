@@ -73,8 +73,21 @@ pair_new() {
 ensure_on
 
 connected="$(bt devices Connected | awk '{print $2}')"
+cards="$(pactl list cards short 2>/dev/null)"
+
+# A headset whose link key is gone still gets an ACL link, so BlueZ says
+# Connected: yes, but no audio profile ever comes up and PipeWire has no
+# bluez_card for it. Count an audio device as connected only once its card
+# exists, otherwise the menu would offer "disconnect" for a dead link.
+really_connected() {
+    local mac="$1"
+    grep -q "$mac" <<<"$connected" || return 1
+    bt info "$mac" | grep -q "Audio Sink" || return 0
+    grep -q "bluez_card.${mac//:/_}" <<<"$cards"
+}
+
 entries="$(bt devices Paired | while read -r _ mac name; do
-    if grep -q "$mac" <<<"$connected"; then
+    if really_connected "$mac"; then
         echo "● $name  $mac"
     else
         echo "○ $name  $mac"
