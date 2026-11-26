@@ -112,6 +112,7 @@
         "interval": 10,
         "signal": 14,
         "on-click": "~/.config/waybar/bluetooth-status.sh toggle",
+        "on-click-right": "~/.config/waybar/bluetooth-menu.sh",
         "tooltip": true
     },
 

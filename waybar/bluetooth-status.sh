@@ -61,11 +61,11 @@ status() {
     if [ "$count" -gt 0 ]; then
         text="bt $count"
         class="connected"
-        tip="Bluetooth on, $count connected:\\n$(printf '%s' "$names" | paste -sd'|' - | sed 's/|/\\n/g')\\nshares the radio with 2.4 GHz WiFi\\nclick to turn off"
+        tip="Bluetooth on, $count connected:\\n$(printf '%s' "$names" | paste -sd'|' - | sed 's/|/\\n/g')\\nshares the radio with 2.4 GHz WiFi\\nclick to turn off, right-click to connect a device"
     else
         text="bt on"
         class="on"
-        tip="Bluetooth on, nothing connected\\nclick to turn off"
+        tip="Bluetooth on, nothing connected\\nclick to turn off, right-click to connect a device"
     fi
 
     printf '{"text":"%s","class":"%s","tooltip":"%s"}\n' "$text" "$class" "$tip"

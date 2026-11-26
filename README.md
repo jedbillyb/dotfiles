@@ -125,6 +125,10 @@ My personal configuration files.
   watching on this machine
 - `waybar/bluetooth-status.sh` - Bar module showing Bluetooth power state and
   connected device count, click toggles the controller
+- `waybar/bluetooth-menu.sh` - Right-click menu (wofi) on the Bluetooth module:
+  pick a paired device to connect or disconnect it, or scan and pair a new one.
+  If a connect fails with `br-connection-key-missing` the device forgot this
+  laptop's link key, and the menu offers a re-pair (XM5: hold power 7s first)
 - `scripts/wifi-compare.sh` - Compares onboard vs USB WiFi adapter throughput
 - `scripts/wifi-recover.sh` - Forces WiFi back to a known-good state after
   suspend or AWDL/AirDrop testing (bound alongside the touchpad fix on
