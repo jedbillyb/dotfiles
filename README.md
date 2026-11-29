@@ -35,7 +35,9 @@ My personal configuration files.
   userContent.css, and `full-screen-api.ignore-widgets` so video fullscreen
   fills the window and waybar stays visible. `chrome/userChrome.css`: tab
   strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b, url field #161616 with a grey edge,
-  dimmed text on other tabs, square corners everywhere. It is symlinked into
+  dimmed text on other tabs, no tab dividers, Firefox's purple accent
+  (focus rings, url dropdown glow and highlight) turned grey, square corners
+  everywhere. It is symlinked into
   the profile as `chrome/userChrome-live.css` (not `userChrome.css`) and
   loaded by `autoconfig/firefox.cfg`, which install.sh copies into
   `/usr/lib/firefox`. That script reloads it live: saving the file, or

@@ -21,6 +21,39 @@
   --toolbar-field-border-color: #444 !important;
 }
 
+/* No purple anywhere: Firefox's accent colour, focus rings, the glow under
+ * the open url dropdown and its selected-row highlight all go grey.
+ * The url bar sets its own copies of these on .urlbar, hence the extra
+ * selectors. */
+:root,
+.urlbar,
+#searchbar,
+.urlbarView {
+  --color-accent-primary: #ddd !important;
+  --color-accent-primary-hover: #fff !important;
+  --color-accent-primary-active: #bbb !important;
+  --color-accent-primary-selected: #ddd !important;
+  --button-background-color-primary: #ddd !important;
+  --button-background-color-primary-hover: #fff !important;
+  --button-background-color-primary-active: #bbb !important;
+  --button-text-color-primary: #000 !important;
+  --focus-outline-color: #888 !important;
+  --chrome-box-shadow: transparent !important;
+  --urlbar-background-box-shadow-open: none !important;
+  --urlbar-box-background-color: #333 !important;
+  --urlbar-box-background-color-hover: #3d3d3d !important;
+  --urlbar-box-background-color-active: #474747 !important;
+  --urlbarview-background-color-selected: #3a3a3a !important;
+  --urlbarview-background-color-hover: #303030 !important;
+  --urlbarview-text-color-selected: #fff !important;
+  --urlbarview-text-color-action: #aaa !important;
+  --urlbarview-separator-color: #333 !important;
+  --urlbarview-result-button-selected-background-color: #3a3a3a !important;
+  --urlbarview-result-button-selected-color: #fff !important;
+  --urlbarview-result-button-hover-background-color: #3a3a3a !important;
+  --urlbarview-result-button-hover-color: #fff !important;
+}
+
 #navigator-toolbox,
 #titlebar,
 #TabsToolbar,
@@ -39,15 +72,17 @@
 }
 
 /* URL field: darker than the bar with a visible edge. */
-#urlbar-background {
+#urlbar-background,
+.urlbar-background {
   background-color: #161616 !important;
   border: 1px solid #444 !important;
 }
-#urlbar[focused] #urlbar-background {
+#urlbar[focused] #urlbar-background,
+.urlbar-background {
   border-color: #888 !important;
 }
 
-/* Square tabs, no gradient outline, thin divider between tabs. */
+/* Square tabs, no gradient outline, no dividers. */
 .tabbrowser-tab,
 .tabbrowser-tab .tab-stack,
 .tabbrowser-tab .tab-background {
@@ -70,9 +105,6 @@
  * selected tab; tabs sit flush instead. */
 .tabbrowser-tab {
   padding-inline: 0 !important;
-}
-.tabbrowser-tab:not([selected], [visuallyselected]) {
-  border-inline-end: 1px solid #262626 !important;
 }
 
 /* Selected tab: same grey as the nav bar so it joins it.
