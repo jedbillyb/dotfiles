@@ -39,7 +39,6 @@ My personal configuration files.
   dimmed text on other tabs, square corners everywhere.
   `chrome/userContent.css`: no blue focus ring around fullscreen video. All
   three are read only at startup, so changes need a full restart: mod+Shift+F5
-  runs `scripts/firefox-reload.sh`, which quits Firefox cleanly and reopens it
   with the same tabs.
 - `foot/foot.ini` - foot terminal config (sway runs `footclient` against a foot server)
 - `xdg-desktop-portal/` - Portal backend selection so Flatpak apps get a working file picker on sway (`*-portals.conf`)
@@ -116,7 +115,6 @@ My personal configuration files.
   working transport
 - `scripts/show-desktop.sh` - Show-desktop toggle (bound to mod+d)
 - `scripts/brightness.sh` - Brightness keys, with a screen-off step below the minimum
-- `scripts/firefox-reload.sh` - Restart Firefox keeping all tabs, to load userChrome/user.js changes (bound to mod+Shift+F5)
 - `scripts/caffeine-toggle.sh` - Stay-awake toggle: blocks idle lock + lid suspend (bound to mod+Shift+c)
 - `scripts/sway-idle.sh` - swayidle launcher (idle lock / screen-off), restartable by the caffeine toggle
 - `scripts/sway-lock.sh` - Lock screen launcher (swaylock-fprintd, bound to mod+Shift+i)
@@ -244,6 +242,15 @@ dbus-send --session --print-reply --dest=org.freedesktop.portal.Desktop \
 
 A `uint32` version means it is fine; `No such interface` means the gtk backend
 failed to start.
+
+### Claude Code shortcuts
+
+`shell/bashrc` defines two aliases:
+
+* `c` starts Claude Code.
+* `c1` starts it with `1` already sent as the first message. A bare `1` is
+  caught by the `~/.claude/hooks/trigger-one.sh` UserPromptSubmit hook, which
+  runs the zoho inbox triage and then the GitHub sweep.
 
 ### Session PATH and the emptty login shell
 

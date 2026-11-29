@@ -4,6 +4,10 @@
 [[ $- != *i* ]] && return
 
 alias ls='ls --color=auto'
+
+# Claude Code: c starts it, c1 starts it with "1" (zoho + github sweep) as the first message
+alias c='claude'
+alias c1='claude 1'
 PS1='[\u@\h \W]\$ '
 
 . "$HOME/.local/bin/env"
