@@ -43,14 +43,15 @@
   --urlbar-box-background-color: transparent !important;
   --urlbar-box-background-color-hover: #3d3d3d !important;
   --urlbar-box-background-color-active: #474747 !important;
-  --urlbarview-background-color-selected: #3a3a3a !important;
-  --urlbarview-background-color-hover: #303030 !important;
+  --urlbar-background-color-focus: #222 !important;
+  --urlbarview-background-color-selected: #383838 !important;
+  --urlbarview-background-color-hover: #2e2e2e !important;
   --urlbarview-text-color-selected: #fff !important;
   --urlbarview-text-color-action: #aaa !important;
   --urlbarview-separator-color: #333 !important;
-  --urlbarview-result-button-selected-background-color: #3a3a3a !important;
+  --urlbarview-result-button-selected-background-color: #383838 !important;
   --urlbarview-result-button-selected-color: #fff !important;
-  --urlbarview-result-button-hover-background-color: #3a3a3a !important;
+  --urlbarview-result-button-hover-background-color: #383838 !important;
   --urlbarview-result-button-hover-color: #fff !important;
 }
 
@@ -67,14 +68,28 @@
   background-color: #2b2b2b !important;
   background-image: none !important;
 }
+/* No separator line between the bookmarks bar and the page. */
 #navigator-toolbox {
-  border-bottom: 1px solid #000 !important;
+  border-bottom: none !important;
+  --chrome-content-separator-color: transparent !important;
+}
+:root {
+  --chrome-content-separator-color: transparent !important;
 }
 
 /* URL field: darker than the bar, no visible edge (transparent 1px keeps the size). */
+#urlbar:not([focused], [popover-open]) #urlbar-background,
+.urlbar:not([focused], [popover-open]) .urlbar-background {
+  background-color: #161616 !important;
+}
+/* Clicked or open: field and dropdown one lighter grey, so the list stands
+ * out from the page behind it. */
+#urlbar:is([focused], [popover-open]) #urlbar-background,
+.urlbar:is([focused], [popover-open]) .urlbar-background {
+  background-color: #222 !important;
+}
 #urlbar-background,
 .urlbar-background {
-  background-color: #161616 !important;
   border: 1px solid transparent !important;
 }
 /* No edge when clicked or open either: Firefox normally adds a
