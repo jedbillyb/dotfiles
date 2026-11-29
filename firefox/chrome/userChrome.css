@@ -40,7 +40,7 @@
   --focus-outline-color: #888 !important;
   --chrome-box-shadow: transparent !important;
   --urlbar-background-box-shadow-open: none !important;
-  --urlbar-box-background-color: #333 !important;
+  --urlbar-box-background-color: transparent !important;
   --urlbar-box-background-color-hover: #3d3d3d !important;
   --urlbar-box-background-color-active: #474747 !important;
   --urlbarview-background-color-selected: #3a3a3a !important;
