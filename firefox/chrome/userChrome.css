@@ -179,3 +179,10 @@
   --panel-shadow: none !important;
   --panel-background-color: #222 !important;
 }
+/* ...and no border round the page thumbnail or buttons inside it. */
+#tab-preview-panel *,
+#tab-group-hover-preview-panel * {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
