@@ -34,8 +34,7 @@ My personal configuration files.
   dir name differs per install). `user.js`: GPU video decode, enables
   userContent.css, and `full-screen-api.ignore-widgets` so video fullscreen
   fills the window and waybar stays visible. `chrome/userChrome.css`: tab
-  strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b (with a
-  white top edge on the selected tab), url field #161616 with a grey edge,
+  strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b, url field #161616 with a grey edge,
   dimmed text on other tabs, square corners everywhere. It is symlinked into
   the profile as `chrome/userChrome-live.css` (not `userChrome.css`) and
   loaded by `autoconfig/firefox.cfg`, which install.sh copies into
