@@ -31,15 +31,18 @@ My personal configuration files.
 - `wofi/config`, `wofi/style.css` - Wofi app launcher config and theme
 - `firefox/` - Firefox profile overrides, symlinked into
   `~/.config/mozilla/firefox/<profile>/` (not linked by install.sh; the profile
-  dir name differs per install). `user.js`: GPU video decode, loads the two
-  stylesheets, and `full-screen-api.ignore-widgets` so video fullscreen fills
-  the window and waybar stays visible. `chrome/userChrome.css`: flat dark
-  tab strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b (with a
+  dir name differs per install). `user.js`: GPU video decode, enables
+  userContent.css, and `full-screen-api.ignore-widgets` so video fullscreen
+  fills the window and waybar stays visible. `chrome/userChrome.css`: tab
+  strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b (with a
   white top edge on the selected tab), url field #161616 with a grey edge,
-  dimmed text on other tabs, square corners everywhere.
-  `chrome/userContent.css`: no blue focus ring around fullscreen video. All
-  three are read only at startup, so changes need a full restart: mod+Shift+F5
-  with the same tabs.
+  dimmed text on other tabs, square corners everywhere. It is symlinked into
+  the profile as `chrome/userChrome-live.css` (not `userChrome.css`) and
+  loaded by `autoconfig/firefox.cfg`, which install.sh copies into
+  `/usr/lib/firefox`. That script reloads it live: saving the file, or
+  mod+Shift+r (touches `~/.cache/firefox-css-reload`), applies changes to the
+  open windows with no restart. `chrome/userContent.css`: no blue focus ring
+  around fullscreen video; it and `user.js` still need a full restart.
 - `foot/foot.ini` - foot terminal config (sway runs `footclient` against a foot server)
 - `xdg-desktop-portal/` - Portal backend selection so Flatpak apps get a working file picker on sway (`*-portals.conf`)
 - `xdg-desktop-portal-wlr/config` - Which output the wlroots portal screencasts.

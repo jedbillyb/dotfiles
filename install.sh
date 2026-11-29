@@ -101,7 +101,7 @@ mkdir -p "$BIN"
 # sleep-quiet-fans.sh and wifi-recover-root.sh are deliberately absent: they
 # are installed elsewhere below, into the elogind hook directory and
 # /usr/local/bin respectively.
-for s in hyprland-session.sh bitwarden-autostart.sh vpn-toggle.sh vpn-proxy.sh vpn-wstunnel.sh vpn-amnezia.sh vpn-autoconnect.sh caffeine-toggle.sh show-desktop.sh sway-idle.sh sway-lock.sh waybar-run.sh waybar-toggle.sh openclaw-send wifi-compare.sh wifi-recover.sh touch-gestures.sh touch-resize.sh touch-resized.py workspace-step.py wofi-dismiss.py wofi-backdrop.py pinentry-wayland.py touch-shield.py zed-wrapper gh-inbox firefox-reload.sh; do
+for s in hyprland-session.sh bitwarden-autostart.sh vpn-toggle.sh vpn-proxy.sh vpn-wstunnel.sh vpn-amnezia.sh vpn-autoconnect.sh caffeine-toggle.sh show-desktop.sh sway-idle.sh sway-lock.sh waybar-run.sh waybar-toggle.sh openclaw-send wifi-compare.sh wifi-recover.sh touch-gestures.sh touch-resize.sh touch-resized.py workspace-step.py wofi-dismiss.py wofi-backdrop.py pinentry-wayland.py touch-shield.py zed-wrapper gh-inbox; do
 	chmod +x "$REPO/scripts/$s"
 	link "scripts/$s" "$BIN/$s"
 done
@@ -303,6 +303,13 @@ sudo install -o root -g root -m 644 "$REPO/bitwarden/pam-polkit-1" /etc/pam.d/po
 # its own into ~/.mozilla, which does not exist with Firefox's XDG profile dir.
 sudo install -D -o root -g root -m 644 "$REPO/bitwarden/com.8bit.bitwarden.json" /usr/lib/mozilla/native-messaging-hosts/com.8bit.bitwarden.json
 info "copy  bitwarden polkit policy, /etc/pam.d/polkit-1, firefox NMH manifest"
+
+# Firefox live userChrome: autoconfig runs firefox.cfg at startup, which loads
+# <profile>/chrome/userChrome-live.css and reloads it on save or on mod+Shift+r.
+# Not owned by the firefox package, so xbps updates leave them in place.
+sudo install -o root -g root -m 644 "$REPO/firefox/autoconfig/autoconfig.js" /usr/lib/firefox/defaults/pref/autoconfig.js
+sudo install -o root -g root -m 644 "$REPO/firefox/autoconfig/firefox.cfg" /usr/lib/firefox/firefox.cfg
+info "copy  firefox autoconfig (live userChrome reload)"
 
 # Keyring unlock after a fingerprint login: the login password is sealed in
 # the TPM at each password login (pam_exec in emptty's PAM file) and unsealed

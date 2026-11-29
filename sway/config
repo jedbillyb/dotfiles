@@ -183,7 +183,7 @@ bindsym $mod+Shift+p exec loginctl poweroff
 # One-shot UEFI BootNext to Windows, skipping GRUB (reboot-to-linux project).
 bindsym $mod+Shift+w exec sudo /usr/local/bin/reboot-to-windows
 # Also re-probes the touchpad, which wakes up wedged after suspend.
-bindsym $mod+Shift+r reload, exec sudo /usr/libexec/elogind/system-sleep/touchpad-resume-fix.sh, exec $HOME/.local/bin/wifi-recover.sh
+bindsym $mod+Shift+r reload, exec sudo /usr/libexec/elogind/system-sleep/touchpad-resume-fix.sh, exec $HOME/.local/bin/wifi-recover.sh, exec touch $HOME/.cache/firefox-css-reload
 
 # ── Media ─────────────────────────────────────────────────────────────────────
 
@@ -210,7 +210,6 @@ bindsym $mod+q kill
 
 bindsym $mod+h split h
 bindsym $mod+f       exec firefox
-bindsym $mod+Shift+F5 exec $HOME/.local/bin/firefox-reload.sh
 bindsym $mod+c       exec google-chrome-stable
 bindsym $mod+Shift+f fullscreen toggle
 bindsym $mod+d       exec $HOME/.local/bin/show-desktop.sh
