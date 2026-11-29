@@ -172,3 +172,10 @@
 *, *::before, *::after {
   border-radius: 0 !important;
 }
+
+/* Tab hover preview card: no border or shadow, plain grey. */
+#tab-preview-panel {
+  --panel-border-color: transparent !important;
+  --panel-shadow: none !important;
+  --panel-background-color: #222 !important;
+}
