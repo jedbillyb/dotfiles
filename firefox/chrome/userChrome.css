@@ -76,6 +76,11 @@
 :root {
   --chrome-content-separator-color: transparent !important;
 }
+/* Firefox keeps a 1px top border on the page area even when the separator
+ * colour is transparent; drop it so the page sits flush under the bars. */
+.browserContainer {
+  border-top: none !important;
+}
 
 /* URL field: darker than the bar, no visible edge (transparent 1px keeps the size). */
 #urlbar:not([focused], [popover-open]) #urlbar-background,
