@@ -34,7 +34,8 @@ My personal configuration files.
   dir name differs per install). `user.js`: GPU video decode, loads the two
   stylesheets, and `full-screen-api.ignore-widgets` so video fullscreen fills
   the window and waybar stays visible. `chrome/userChrome.css`: flat dark
-  toolbars, no tab gradient or outline, square corners everywhere.
+  toolbars, no tab gradient or outline, selected tab a lighter grey (#4a4a4a)
+  with white text while other tabs get dimmed text, square corners everywhere.
   `chrome/userContent.css`: no blue focus ring around fullscreen video. All
   three are read only at startup, so changes need a full Ctrl+Q restart.
 - `foot/foot.ini` - foot terminal config (sway runs `footclient` against a foot server)

@@ -26,8 +26,25 @@
 .tabbrowser-tab .tab-stack::after {
   display: none !important;
 }
-.tabbrowser-tab[selected] .tab-background {
-  background-color: #333 !important;
+/* Selected tab clearly lighter than the strip; other tabs get dimmed text. */
+:root {
+  --tab-selected-bgcolor: #4a4a4a !important;
+  --tab-selected-textcolor: #fff !important;
+}
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[visuallyselected] .tab-background,
+.tabbrowser-tab[multiselected] .tab-background {
+  background-color: #4a4a4a !important;
+}
+.tabbrowser-tab:not([selected], [visuallyselected]):hover .tab-background {
+  background-color: #2a2a2a !important;
+}
+.tabbrowser-tab:not([selected], [visuallyselected]) .tab-label {
+  color: #999 !important;
+}
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab[visuallyselected] .tab-label {
+  color: #fff !important;
 }
 
 /* Everything in the browser UI square: url bar, buttons, menus, popups. */
