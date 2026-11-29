@@ -5,3 +5,15 @@ video:focus, video:focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* vidy.st player (embedded by 1waves.gd): a 16:9 video in a page area a few
+   pixels off 16:9 got thin black bars top and bottom. When the area is close
+   to 16:9, fill it instead (crops at most a few percent); further off, e.g.
+   a half-width tiled window, keep the whole picture. */
+@-moz-document domain(vidy.st) {
+  @media (min-aspect-ratio: 17/10) and (max-aspect-ratio: 19/10) {
+    video {
+      object-fit: cover !important;
+    }
+  }
+}

@@ -45,7 +45,9 @@ My personal configuration files.
   `/usr/lib/firefox`. That script reloads it live: saving the file, or
   mod+Shift+r (touches `~/.cache/firefox-css-reload`), applies changes to the
   open windows with no restart. `chrome/userContent.css`: no blue focus ring
-  around fullscreen video; it and `user.js` still need a full restart.
+  around fullscreen video, and the vidy.st player fills near-16:9 windows
+  instead of leaving thin black bars; it and `user.js` still need a full
+  restart.
   `firefox.cfg` also adds a `/` key: from the page it jumps to the url bar
   with the address selected, and Esc (dropdown shut) goes back to the page.
   Firefox's own `/` quick find is switched off for it; Ctrl+F still finds.
