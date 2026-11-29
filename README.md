@@ -2647,6 +2647,17 @@ licences, so only the path is tracked, not the file. A fresh checkout on a
 machine without that directory falls back to sway's default grey until an image
 is dropped in.
 
+Current one is `void-logo-dark.png`: the Void Linux logo centred on solid
+#161616, with the black "VOID" lettering recoloured white so it shows on the
+dark grey. Rebuilt from the SVG with:
+
+```sh
+sed 's/fill="#000000"/fill="#FFFFFF"/g' Void_Linux_logo.svg > void-white.svg
+magick -background none -density 600 void-white.svg -resize 520x logo.png
+magick -size 1920x1200 xc:'#161616' logo.png -gravity center -composite \
+  /mnt/shared/wallpapers/void-logo-dark.png
+```
+
 Files are kept at native resolution rather than pre-scaled to the panel.
 `landscape-mountains-black-white.jpg` is 5467x3645 against a 1920x1200 eDP-1, so
 `fill` downscales it at composite time; that costs nothing at runtime (swaybg

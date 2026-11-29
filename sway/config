@@ -28,7 +28,7 @@ client.unfocused        #333333   #333333    #888888 #333333   #333333
 
 # ── Output / Wallpaper ────────────────────────────────────────────────────────
 
-output * bg /mnt/shared/wallpapers/landscape-mountains-black-white.jpg fill
+output * bg /mnt/shared/wallpapers/void-logo-dark.png fill
 
 # ── Idle / Lock ───────────────────────────────────────────────────────────────
 
