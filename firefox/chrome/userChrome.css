@@ -77,9 +77,24 @@
   background-color: #161616 !important;
   border: 1px solid #444 !important;
 }
-#urlbar[focused] #urlbar-background,
-.urlbar-background {
-  border-color: #888 !important;
+/* Same 1px edge when clicked or open, just lighter: Firefox normally adds a
+ * 2px outline around the field and swaps in a thicker border. */
+.urlbar,
+#urlbar {
+  --urlbar-background-border-focused: 1px solid #888 !important;
+  --urlbar-background-border-open: 1px solid #888 !important;
+  --urlbar-background-outline-focused: none !important;
+  --urlbar-input-container-outline-open: none !important;
+  --urlbar-input-container-outline-open-focused: none !important;
+  --urlbar-input-container-outline-offset-open: 0px !important;
+}
+.urlbar:is([focused], [popover-open]) .urlbar-background,
+#urlbar:is([focused], [popover-open]) #urlbar-background {
+  border: 1px solid #888 !important;
+  outline: none !important;
+}
+.urlbar .urlbar-input-container {
+  outline: none !important;
 }
 
 /* Square tabs, no gradient outline, no dividers. */
