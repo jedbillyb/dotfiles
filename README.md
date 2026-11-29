@@ -34,7 +34,7 @@ My personal configuration files.
   dir name differs per install). `user.js`: GPU video decode, enables
   userContent.css, and `full-screen-api.ignore-widgets` so video fullscreen
   fills the window and waybar stays visible. `chrome/userChrome.css`: tab
-  strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b, url field #161616 with a grey edge,
+  strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b, url field #161616 with no border,
   dimmed text on other tabs, no tab dividers, Firefox's purple accent
   (focus rings, url dropdown glow and highlight) turned grey, square corners
   everywhere. It is symlinked into

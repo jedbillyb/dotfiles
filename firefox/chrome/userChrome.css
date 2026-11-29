@@ -1,7 +1,7 @@
 /* Three plain greys so each part of the top section reads separately:
  *   tab strip  #0f0f0f  (darkest, sits under the black waybar)
  *   selected tab, nav bar, bookmarks  #2b2b2b  (one connected block)
- *   url field  #161616 with a #444 edge
+ *   url field  #161616, no border
  * Firefox 159 paints toolbars and the selected tab from theme variables
  * inside cascade layers, so the variables are overridden as well as the
  * properties; setting background-color alone left the selected tab blank. */
@@ -18,7 +18,7 @@
   --tab-border-color-accent: transparent !important;
   --toolbar-field-background-color: #161616 !important;
   --toolbar-field-focus-background-color: #161616 !important;
-  --toolbar-field-border-color: #444 !important;
+  --toolbar-field-border-color: transparent !important;
 }
 
 /* No purple anywhere: Firefox's accent colour, focus rings, the glow under
@@ -71,18 +71,18 @@
   border-bottom: 1px solid #000 !important;
 }
 
-/* URL field: darker than the bar with a visible edge. */
+/* URL field: darker than the bar, no visible edge (transparent 1px keeps the size). */
 #urlbar-background,
 .urlbar-background {
   background-color: #161616 !important;
-  border: 1px solid #444 !important;
+  border: 1px solid transparent !important;
 }
-/* Same 1px edge when clicked or open, just lighter: Firefox normally adds a
+/* No edge when clicked or open either: Firefox normally adds a
  * 2px outline around the field and swaps in a thicker border. */
 .urlbar,
 #urlbar {
-  --urlbar-background-border-focused: 1px solid #888 !important;
-  --urlbar-background-border-open: 1px solid #888 !important;
+  --urlbar-background-border-focused: 1px solid transparent !important;
+  --urlbar-background-border-open: 1px solid transparent !important;
   --urlbar-background-outline-focused: none !important;
   --urlbar-input-container-outline-open: none !important;
   --urlbar-input-container-outline-open-focused: none !important;
@@ -90,7 +90,7 @@
 }
 .urlbar:is([focused], [popover-open]) .urlbar-background,
 #urlbar:is([focused], [popover-open]) #urlbar-background {
-  border: 1px solid #888 !important;
+  border: 1px solid transparent !important;
   outline: none !important;
 }
 .urlbar .urlbar-input-container {
