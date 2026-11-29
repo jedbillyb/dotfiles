@@ -34,10 +34,13 @@ My personal configuration files.
   dir name differs per install). `user.js`: GPU video decode, loads the two
   stylesheets, and `full-screen-api.ignore-widgets` so video fullscreen fills
   the window and waybar stays visible. `chrome/userChrome.css`: flat dark
-  toolbars, no tab gradient or outline, selected tab a lighter grey (#4a4a4a)
-  with white text while other tabs get dimmed text, square corners everywhere.
+  tab strip #0f0f0f, selected tab plus nav and bookmarks bars #2b2b2b (with a
+  white top edge on the selected tab), url field #161616 with a grey edge,
+  dimmed text on other tabs, square corners everywhere.
   `chrome/userContent.css`: no blue focus ring around fullscreen video. All
-  three are read only at startup, so changes need a full Ctrl+Q restart.
+  three are read only at startup, so changes need a full restart: mod+Shift+F5
+  runs `scripts/firefox-reload.sh`, which quits Firefox cleanly and reopens it
+  with the same tabs.
 - `foot/foot.ini` - foot terminal config (sway runs `footclient` against a foot server)
 - `xdg-desktop-portal/` - Portal backend selection so Flatpak apps get a working file picker on sway (`*-portals.conf`)
 - `xdg-desktop-portal-wlr/config` - Which output the wlroots portal screencasts.
@@ -113,6 +116,7 @@ My personal configuration files.
   working transport
 - `scripts/show-desktop.sh` - Show-desktop toggle (bound to mod+d)
 - `scripts/brightness.sh` - Brightness keys, with a screen-off step below the minimum
+- `scripts/firefox-reload.sh` - Restart Firefox keeping all tabs, to load userChrome/user.js changes (bound to mod+Shift+F5)
 - `scripts/caffeine-toggle.sh` - Stay-awake toggle: blocks idle lock + lid suspend (bound to mod+Shift+c)
 - `scripts/sway-idle.sh` - swayidle launcher (idle lock / screen-off), restartable by the caffeine toggle
 - `scripts/sway-lock.sh` - Lock screen launcher (swaylock-fprintd, bound to mod+Shift+i)
