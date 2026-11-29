@@ -46,6 +46,10 @@ My personal configuration files.
   mod+Shift+r (touches `~/.cache/firefox-css-reload`), applies changes to the
   open windows with no restart. `chrome/userContent.css`: no blue focus ring
   around fullscreen video; it and `user.js` still need a full restart.
+  `firefox.cfg` also adds a `/` key: from the page it jumps to the url bar
+  with the address selected, and Esc (dropdown shut) goes back to the page.
+  Firefox's own `/` quick find is switched off for it; Ctrl+F still finds.
+  Changes to `firefox.cfg` itself need a restart and a re-run of install.sh.
 - `foot/foot.ini` - foot terminal config (sway runs `footclient` against a foot server)
 - `xdg-desktop-portal/` - Portal backend selection so Flatpak apps get a working file picker on sway (`*-portals.conf`)
 - `xdg-desktop-portal-wlr/config` - Which output the wlroots portal screencasts.
