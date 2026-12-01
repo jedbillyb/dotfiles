@@ -1214,18 +1214,30 @@ The other Android pieces on this machine:
 
 - `scrcpy` (xbps) mirrors and controls the phone over USB or Wi-Fi. Needs USB
   debugging on the phone; `adb` is already installed.
-- Quick Share (Android's AirDrop) is [Packet](https://flathub.org/apps/io.github.nozwock.Packet),
-  a user flatpak started by `exec flatpak run io.github.nozwock.Packet
-  --background` in sway/config. It sits in the tray. An incoming transfer
-  pops its window up, floating and centred, with Accept/Decline, like AirDrop:
-  Packet sends an "Incoming Transfer" notification, and the `[quickshare_popup]`
-  dunst rule runs `scripts/quickshare-popup.sh` to raise the window (dunst
-  does not draw notification action buttons). Files land in `/mnt/shared/quickshare`
-  (granted with `flatpak override --user --filesystem=/mnt/shared/quickshare`).
-  Settings are gsettings inside the sandbox: `flatpak run --command=gsettings
-  io.github.nozwock.Packet list-recursively io.github.nozwock.Packet`.
-  rquickshare was tried first and dropped: its WebKitGTK window renders blank
-  on this machine.
+- Quick Share (Android's AirDrop), receiving: `quickshare/` is a small Rust
+  daemon, `quickshare-banner`, on rqs_lib (rquickshare's protocol core, BLE
+  feature off). It is always visible as the hostname. An incoming share runs
+  `scripts/quickshare-confirm`, a swaynag banner across the top with Accept /
+  Decline and the PIN, the same bar AirDrop uses. No answer in 60s declines.
+  Files land in `/mnt/shared/quickshare`; shared text or links go to the
+  clipboard. Both end with a notification. Build and install:
+  `cd quickshare && cargo build --release && install -m755
+  target/release/quickshare-banner ~/.local/bin/` (needs `protobuf` for
+  protoc). Started by an `exec` in sway/config.
+- Quick Share, sending: Thunar right-click "Send via Quick Share" (an entry
+  in `~/.config/Thunar/uca.xml`, not tracked here) runs
+  `scripts/quickshare-send`, which hands the files to
+  [Packet](https://flathub.org/apps/io.github.nozwock.Packet)'s send window
+  over D-Bus (`send-files` on `/io/github/nozwock/Packet/Share`). Packet is a
+  user flatpak, send-only: its receiver is hidden with `gsettings set
+  io.github.nozwock.Packet device-visibility false` (run inside the sandbox
+  with `flatpak run --command=gsettings`), and `flatpak override --user
+  --filesystem=home:ro --filesystem=/mnt/shared:ro` lets it read what you send.
+  The phone has to be visible to be picked (Quick Share set to Everyone, or
+  same Google account).
+- Tried and dropped: rquickshare (its WebKitGTK window renders blank here) and
+  Packet as the receiver (its accept prompt is a window, and dunst does not
+  draw notification action buttons).
 
 ### iPhone notifications over Bluetooth (ANCS) (retired)
 

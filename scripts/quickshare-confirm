@@ -1,0 +1,45 @@
+#!/bin/bash
+# Banner across the top asking whether to accept an incoming Quick Share.
+#
+#   quickshare-confirm "<sender>" "<what>" "<pin>"
+#
+# Exit 0 = accept, anything else = decline. Called by quickshare-banner.
+# Same swaynag bar as airdrop-mt7921's airdrop-confirm, trimmed to sway only.
+# It fails closed: no answer within the timeout, or no sway, is a decline.
+#
+# Both buttons write a marker file and the answer is whichever marker shows
+# up, never "swaynag exited": --button-dismiss-no-terminal runs the command
+# from a detached child after swaynag has already gone (the race that broke
+# AirDrop accepts, see airdrop-confirm).
+set -u
+SENDER="${1:-A phone}"; WHAT="${2:-a file}"; PIN="${3:-}"
+TIMEOUT="${QUICKSHARE_CONFIRM_TIMEOUT:-60}"
+
+command -v swaynag >/dev/null 2>&1 && [ -n "${SWAYSOCK:-}" ] || exit 1
+
+MSG="Quick Share: $SENDER wants to send $WHAT"
+[ -n "$PIN" ] && MSG="$MSG   ·   code $PIN"
+
+BASE=$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/quickshare-confirm.XXXXXX")
+ACCEPT="$BASE.accept"; DECLINE="$BASE.decline"
+NAG=""
+cleanup() { [ -n "$NAG" ] && kill "$NAG" 2>/dev/null; rm -f "$ACCEPT" "$DECLINE"; }
+trap cleanup EXIT
+trap 'exit 1' TERM INT
+
+swaynag --type warning --message "$MSG" \
+  --button-dismiss-no-terminal "Accept" "/bin/sh -c 'touch \"$ACCEPT\"'" \
+  --button-dismiss-no-terminal "Decline" "/bin/sh -c 'touch \"$DECLINE\"'" \
+  >/dev/null 2>&1 &
+NAG=$!
+
+i=0; grace=0
+while [ "$i" -lt $((TIMEOUT * 10)) ]; do
+  [ -e "$ACCEPT" ] && exit 0
+  [ -e "$DECLINE" ] && exit 1
+  if ! kill -0 "$NAG" 2>/dev/null; then
+    grace=$((grace + 1)); [ "$grace" -gt 10 ] && exit 1
+  fi
+  sleep 0.1; i=$((i + 1))
+done
+exit 1

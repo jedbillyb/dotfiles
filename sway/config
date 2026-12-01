@@ -69,8 +69,10 @@ exec ~/.local/bin/bitwarden-autostart.sh
 # KDE Connect. The indicator starts kdeconnectd itself and adds a tray icon,
 # so this one line covers both the background daemon and the GUI entry point.
 exec kdeconnect-indicator
-# Android Quick Share receiver (Packet flatpak, tray + accept notifications).
-exec flatpak run io.github.nozwock.Packet --background
+# Android Quick Share receiver: asks with a swaynag banner, see quickshare/.
+# Absolute paths: ~/.local/bin is not on sway's PATH.
+exec env QUICKSHARE_CONFIRM=/mnt/shared/projects/dotfiles/scripts/quickshare-confirm ~/.local/bin/quickshare-banner
+# Packet is only the send window (Thunar "Send via Quick Share").
 for_window [app_id="io.github.nozwock.Packet"] floating enable, resize set 420 640, move position center
 
 # Fingerprint-gated Bluetooth pairing agent. Must come after blueman-applet:

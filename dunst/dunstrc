@@ -104,13 +104,6 @@
     # around for the rest of the session. Long enough to be read, then gone.
     timeout = 20
 
-# Quick Share (Packet flatpak) asks for consent with an "Incoming Transfer"
-# notification whose Accept/Decline are actions, which dunst does not draw as
-# buttons. Pop Packet's own window instead; it shows the dialog.
-[quickshare_popup]
-    summary = "Incoming Transfer"
-    script = /mnt/shared/projects/dotfiles/scripts/quickshare-popup.sh
-
 # --- notification modes, driven by scripts/notification-mode.sh ---
 #
 # dunst applies every matching rule in file order and the last one wins, so

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Thunar "Send via Quick Share": hand the selected files to Packet's send
+# window over D-Bus (the same call its Nautilus plugin makes). D-Bus
+# activation starts Packet if it is not running. Packet is send-only here:
+# its own receiver is hidden (device-visibility false) and quickshare-banner
+# does the receiving.
+[ $# -gt 0 ] || exit 1
+arr=""
+for f in "$@"; do
+  p=$(realpath -- "$f") || continue
+  esc=$(printf %s "$p" | sed "s/\\\\/\\\\\\\\/g; s/'/\\\\'/g")
+  arr="$arr${arr:+, }'$esc'"
+done
+exec gdbus call --session --dest io.github.nozwock.Packet \
+  --object-path /io/github/nozwock/Packet/Share \
+  --method org.gtk.Actions.Activate send-files "[<[$arr]>]" "{}"
