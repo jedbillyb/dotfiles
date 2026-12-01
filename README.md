@@ -1219,8 +1219,6 @@ dunst rule is still called `allow_iphone`, which the waybar script toggles).
 
 The other Android pieces on this machine:
 
-- `scrcpy` (xbps) mirrors and controls the phone over USB or Wi-Fi. Needs USB
-  debugging on the phone; `adb` is already installed.
 - Quick Share (Android's AirDrop), receiving: `quickshare/` is a small Rust
   daemon, `quickshare-banner`, on rqs_lib (rquickshare's protocol core, BLE
   feature off). It is always visible as the hostname. An incoming share runs
