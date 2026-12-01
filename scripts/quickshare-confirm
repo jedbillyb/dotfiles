@@ -27,7 +27,17 @@ cleanup() { [ -n "$NAG" ] && kill "$NAG" 2>/dev/null; rm -f "$ACCEPT" "$DECLINE"
 trap cleanup EXIT
 trap 'exit 1' TERM INT
 
-swaynag --type warning --message "$MSG" \
+# Layer "bottom": sway hands out exclusive zones layer by layer from overlay
+# down, so a banner on a lower layer than waybar ("top") is stacked under the
+# bar. On "top" it lands above the bar, since sway puts the newest first.
+# Windows are tiled clear of its zone, so it is still visible. Colours and
+# font are waybar's: black, #cccccc text.
+swaynag --layer bottom --edge top --message "$MSG" \
+  --font "DejaVu Sans Mono 9" \
+  --background 000000 --text cccccc \
+  --border 444444 --border-bottom 333333 --border-bottom-size 1 \
+  --button-background 000000 --button-text cccccc --button-border-size 1 \
+  --message-padding 6 --button-padding 4 \
   --button-dismiss-no-terminal "Accept" "/bin/sh -c 'touch \"$ACCEPT\"'" \
   --button-dismiss-no-terminal "Decline" "/bin/sh -c 'touch \"$DECLINE\"'" \
   >/dev/null 2>&1 &
