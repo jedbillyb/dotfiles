@@ -1217,8 +1217,8 @@ The other Android pieces on this machine:
 - Quick Share (Android's AirDrop), receiving: `quickshare/` is a small Rust
   daemon, `quickshare-banner`, on rqs_lib (rquickshare's protocol core, BLE
   feature off). It is always visible as the hostname. An incoming share runs
-  `scripts/quickshare-confirm`, a swaynag banner just under waybar, in
-  waybar's black and #cccccc, with Accept / Decline and the PIN. It is on the
+  `scripts/quickshare-confirm`, a swaynag banner just under waybar, dark
+  grey (#222, white text) so it stands apart from the black bar, with Accept / Decline and the PIN. It is on the
   "bottom" layer on purpose: on "top" sway stacks it above the bar. No answer
   in 60s (or X) declines.
   Files land in `/mnt/shared/quickshare`; shared text or links go to the
