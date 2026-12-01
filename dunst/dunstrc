@@ -104,14 +104,22 @@
     # around for the rest of the session. Long enough to be read, then gone.
     timeout = 20
 
+# Quick Share (Packet flatpak) asks for consent with an "Incoming Transfer"
+# notification whose Accept/Decline are actions, which dunst does not draw as
+# buttons. Pop Packet's own window instead; it shows the dialog.
+[quickshare_popup]
+    summary = "Incoming Transfer"
+    script = /mnt/shared/projects/dotfiles/scripts/quickshare-popup.sh
+
 # --- notification modes, driven by scripts/notification-mode.sh ---
 #
 # dunst applies every matching rule in file order and the last one wins, so
 # "mute everything" followed by "except the phone" gives iPhone-only mode.
 # There is no way to negate a rule match, which is why it takes two.
 #
-# ancs4linux sets appname to "<iOS app> (<device name>)", e.g.
-# "Messages (Jed's iPhone)" -- that device suffix is the only discriminator.
+# Phone notifications come from KDE Connect (Pixel), appname "KDE Connect",
+# with the Android app name as the summary. The rule keeps its old
+# allow_iphone name because waybar/notification-status.sh toggles it by name.
 
 [mute_local]
     appname = "*"
@@ -119,10 +127,6 @@
     enabled = false
 
 [allow_iphone]
-    appname = "*iPhone*"
+    appname = "KDE Connect"
     skip_display = false
     enabled = true
-    # ancs4linux puts "<iOS app> (<device>)" in appname. Worth showing for a
-    # phone notification -- otherwise a message and a bank alert look alike --
-    # but small and dim so it stays subordinate to the actual content.
-    format = "<span size='x-small' alpha='55%'>%a</span>\n<b>%s</b>\n%b"

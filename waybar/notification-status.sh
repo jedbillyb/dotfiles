@@ -2,7 +2,7 @@
 # Notification mode indicator + toggle for waybar. Three modes:
 #
 #   full    everything shows
-#   iphone  only ANCS notifications from the phone; local apps are suppressed
+#   iphone  only phone notifications (KDE Connect); local apps are suppressed
 #   dnd     nothing shows (dunst paused; notifications still reach history)
 #
 # "iphone" is the mute_local/allow_iphone rule pair in dunstrc, not a dunst
@@ -53,7 +53,7 @@ case "${1:-status}" in
         fi
         case "$mode" in
             dnd)    printf '{"text":"dnd","class":"dnd","tooltip":"Notifications silenced"}\n' ;;
-            iphone) printf '{"text":"notif phone","class":"iphone","tooltip":"iPhone notifications only"}\n' ;;
+            iphone) printf '{"text":"notif phone","class":"iphone","tooltip":"Phone notifications only"}\n' ;;
             *)      printf '{"text":"notif all","class":"full","tooltip":"All notifications"}\n' ;;
         esac
         ;;

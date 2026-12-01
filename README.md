@@ -1206,7 +1206,9 @@ segment. Two local consequences:
 
 The phone is a Pixel 10 Pro XL (since 2026-12-01), so KDE Connect is the full
 Android feature set: notifications, clipboard sync both ways, file transfer,
-SMS, media control and ring-my-phone. It replaced the ANCS setup below.
+SMS, media control and ring-my-phone. It replaced the ANCS setup below. The
+waybar "notif phone" mode now lets through `appname = "KDE Connect"` (the
+dunst rule is still called `allow_iphone`, which the waybar script toggles).
 
 The other Android pieces on this machine:
 
@@ -1214,8 +1216,11 @@ The other Android pieces on this machine:
   debugging on the phone; `adb` is already installed.
 - Quick Share (Android's AirDrop) is [Packet](https://flathub.org/apps/io.github.nozwock.Packet),
   a user flatpak started by `exec flatpak run io.github.nozwock.Packet
-  --background` in sway/config. It sits in the tray and pops an accept
-  notification for incoming files, which land in `/mnt/shared/quickshare`
+  --background` in sway/config. It sits in the tray. An incoming transfer
+  pops its window up, floating and centred, with Accept/Decline, like AirDrop:
+  Packet sends an "Incoming Transfer" notification, and the `[quickshare_popup]`
+  dunst rule runs `scripts/quickshare-popup.sh` to raise the window (dunst
+  does not draw notification action buttons). Files land in `/mnt/shared/quickshare`
   (granted with `flatpak override --user --filesystem=/mnt/shared/quickshare`).
   Settings are gsettings inside the sandbox: `flatpak run --command=gsettings
   io.github.nozwock.Packet list-recursively io.github.nozwock.Packet`.

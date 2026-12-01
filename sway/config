@@ -71,6 +71,7 @@ exec ~/.local/bin/bitwarden-autostart.sh
 exec kdeconnect-indicator
 # Android Quick Share receiver (Packet flatpak, tray + accept notifications).
 exec flatpak run io.github.nozwock.Packet --background
+for_window [app_id="io.github.nozwock.Packet"] floating enable, resize set 420 640, move position center
 
 # Fingerprint-gated Bluetooth pairing agent. Must come after blueman-applet:
 # whichever agent calls RequestDefaultAgent last wins, and this one re-asserts
