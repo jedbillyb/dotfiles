@@ -1212,12 +1212,15 @@ The other Android pieces on this machine:
 
 - `scrcpy` (xbps) mirrors and controls the phone over USB or Wi-Fi. Needs USB
   debugging on the phone; `adb` is already installed.
-- rquickshare is the laptop side of Android Quick Share (not in the Void
-  repos). The AppImage is `~/.local/bin/rquickshare.AppImage`, started by
-  `exec ~/.local/bin/rquickshare` in sway/config. That wrapper sets
-  `GDK_BACKEND=x11` plus `WEBKIT_DISABLE_DMABUF_RENDERER=1` and
-  `WEBKIT_DISABLE_COMPOSITING_MODE=1`, because its WebKitGTK window aborts with
-  `EGL_BAD_PARAMETER` on native Wayland here.
+- Quick Share (Android's AirDrop) is [Packet](https://flathub.org/apps/io.github.nozwock.Packet),
+  a user flatpak started by `exec flatpak run io.github.nozwock.Packet
+  --background` in sway/config. It sits in the tray and pops an accept
+  notification for incoming files, which land in `/mnt/shared/quickshare`
+  (granted with `flatpak override --user --filesystem=/mnt/shared/quickshare`).
+  Settings are gsettings inside the sandbox: `flatpak run --command=gsettings
+  io.github.nozwock.Packet list-recursively io.github.nozwock.Packet`.
+  rquickshare was tried first and dropped: its WebKitGTK window renders blank
+  on this machine.
 
 ### iPhone notifications over Bluetooth (ANCS) (retired)
 
