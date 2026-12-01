@@ -1206,7 +1206,14 @@ segment. Two local consequences:
 
 The phone is a Pixel 10 Pro XL (since 2026-12-01), so KDE Connect is the full
 Android feature set: notifications, clipboard sync both ways, file transfer,
-SMS, media control and ring-my-phone. It replaced the ANCS setup below. The
+SMS, media control and ring-my-phone. It replaced the ANCS setup below.
+
+Everything iPhone-only was switched off on 2026-12-01: ANCS (below), the
+`custom/airdrop` waybar toggle (dropped from `modules-right`; its definition
+and the airdrop-mt7921 setup are left in place to re-enable), the Thunar
+"Send via AirDrop" action, and the iPhone's Bluetooth and KDE Connect
+pairings. The wireplumber sink-role strip stays: it stops any phone, the
+Pixel included, from using the laptop as a Bluetooth speaker. The
 waybar "notif phone" mode now lets through `appname = "KDE Connect"` (the
 dunst rule is still called `allow_iphone`, which the waybar script toggles).
 

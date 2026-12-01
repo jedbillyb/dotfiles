@@ -7,7 +7,7 @@
     "id": "waybar",
     "modules-left": ["sway/workspaces", "custom/calendar", "custom/claude"],
     "modules-center": ["clock"],
-    "modules-right": ["custom/airpods", "custom/heatpump", "custom/airdrop", "custom/caffeine", "custom/vpn", "custom/github", "custom/notifications", "custom/bluetooth", "custom/wifiband", "custom/network", "pulseaudio", "memory", "cpu", "temperature", "battery"],
+    "modules-right": ["custom/airpods", "custom/heatpump", "custom/caffeine", "custom/vpn", "custom/github", "custom/notifications", "custom/bluetooth", "custom/wifiband", "custom/network", "pulseaudio", "memory", "cpu", "temperature", "battery"],
 
     "sway/workspaces": {
         "disable-scroll": true,
