@@ -1204,13 +1204,28 @@ segment. Two local consequences:
 - It will not work on the school's N4L "Karamu Devices" SSID, which has client
   isolation. Home WiFi is fine.
 
-Paired against an iPhone the feature set is thin: no clipboard sync, no run
-commands, no real file browsing, and notification sync is one-way and flaky.
-Phone notifications on this machine come from ANCS over Bluetooth instead (next
-section); KDE Connect is here for file transfer and remote input, not
-notifications.
+The phone is a Pixel 10 Pro XL (since 2026-12-01), so KDE Connect is the full
+Android feature set: notifications, clipboard sync both ways, file transfer,
+SMS, media control and ring-my-phone. It replaced the ANCS setup below.
 
-### iPhone notifications over Bluetooth (ANCS)
+The other Android pieces on this machine:
+
+- `scrcpy` (xbps) mirrors and controls the phone over USB or Wi-Fi. Needs USB
+  debugging on the phone; `adb` is already installed.
+- rquickshare is the laptop side of Android Quick Share (not in the Void
+  repos). The AppImage is `~/.local/bin/rquickshare.AppImage`, started by
+  `exec ~/.local/bin/rquickshare` in sway/config. That wrapper sets
+  `GDK_BACKEND=x11` plus `WEBKIT_DISABLE_DMABUF_RENDERER=1` and
+  `WEBKIT_DISABLE_COMPOSITING_MODE=1`, because its WebKitGTK window aborts with
+  `EGL_BAD_PARAMETER` on native Wayland here.
+
+### iPhone notifications over Bluetooth (ANCS) (retired)
+
+**Retired 2026-12-01** when the iPhone was replaced by a Pixel. The four
+`ancs4linux-*` runit links were removed from `/var/service` (the dirs in
+`/etc/sv` are kept) and the `exec` line in sway/config is commented out. To
+bring it back, relink the services and uncomment that line. The notes below
+are kept for reference.
 
 iOS notifications mirror to this machine over BLE using Apple Notification
 Center Service, the same protocol a smartwatch uses. No app on the phone and no

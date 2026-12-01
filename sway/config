@@ -69,6 +69,8 @@ exec ~/.local/bin/bitwarden-autostart.sh
 # KDE Connect. The indicator starts kdeconnectd itself and adds a tray icon,
 # so this one line covers both the background daemon and the GUI entry point.
 exec kdeconnect-indicator
+# Android Quick Share receiver (wrapper runs it under XWayland, see README).
+exec ~/.local/bin/rquickshare
 
 # Fingerprint-gated Bluetooth pairing agent. Must come after blueman-applet:
 # whichever agent calls RequestDefaultAgent last wins, and this one re-asserts
@@ -116,7 +118,8 @@ exec /mnt/shared/projects/libreoffice-discord-rpc/.venv/bin/libreoffice-discord-
 # are supervised by runit as root; this one is the session-bus half that turns
 # the notifications into dunst popups, so it belongs in the sway session.
 # Plain exec: it holds a bus name, and a reload would stack a second copy.
-exec /mnt/shared/projects/ancs4linux/.venv/bin/ancs4linux-desktop-integration
+# Retired 2026-12-01 (iPhone replaced by a Pixel; KDE Connect does notifications).
+# exec /mnt/shared/projects/ancs4linux/.venv/bin/ancs4linux-desktop-integration
 
 # Escape dismisses the quick-add bar. A binding mode only captures the keys
 # bound in it, so typing still reaches the input.
